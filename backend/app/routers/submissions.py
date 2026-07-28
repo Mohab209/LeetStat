@@ -125,7 +125,7 @@ async def create_submission(
         is_correct=is_correct,
         score=final_score,
         execution_time_ms=execution_time_ms,
-        error=error,
+        error_message=error,
         time_spent_seconds=data.time_spent_seconds
     )
     db.add(submission)
@@ -146,7 +146,7 @@ async def create_submission(
         score=submission.score,
         execution_time_ms=submission.execution_time_ms,
         output=output,
-        error_message=error,
+        error=error,
         ai_step_score=ai_step_score,
         ai_step_feedback=ai_step_feedback
     )
