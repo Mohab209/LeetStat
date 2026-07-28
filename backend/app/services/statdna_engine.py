@@ -55,7 +55,17 @@ class StatDNAEngine:
         dna = result.scalar_one_or_none()
 
         if not dna:
-            dna = StatDNA(user_id=user_id)
+            dna = StatDNA(
+                user_id=user_id,
+                total_solved=0,
+                total_attempts=0,
+                current_streak=0,
+                max_streak=0,
+                total_time_spent_seconds=0,
+                avg_time_per_problem_seconds=0.0,
+                weak_topics=[],
+                strong_topics=[]
+            )
             db.add(dna)
 
         # Fetch all submissions with problem data

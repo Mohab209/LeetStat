@@ -119,24 +119,22 @@ class Problem(Base):
 
     # AI Generation
     is_ai_generated = Column(Boolean, default=False, index=True)
-    generation_prompt = Column(Text, nullable=True)
     ai_model_used = Column(String(100), nullable=True)
 
     # Content
     dataset = Column(JSON, nullable=True)  # Structured dataset
-    question = Column(Text, nullable=False)
+    question = Column(Text, nullable=False)          # Arabic
+    question_en = Column(Text, nullable=True)        # English
     options = Column(JSON, nullable=True)  # For MCQ problems
     correct_answer = Column(Text, nullable=True)
-    hint = Column(Text, nullable=True)
-    solution_steps = Column(JSON, nullable=True)
+    hint = Column(Text, nullable=True)                # Arabic
+    hint_en = Column(Text, nullable=True)              # English
+    solution_steps = Column(JSON, nullable=True)       # Arabic
+    solution_steps_en = Column(JSON, nullable=True)    # English
     expected_value = Column(Text, nullable=True)
 
     # Validation
     validation_code = Column(Text, nullable=True)
-    validation_result = Column(Boolean, nullable=True)
-
-    # Embeddings for semantic search
-    embedding = Column(ARRAY(Float), nullable=True)
 
     # Stats
     solve_count = Column(Integer, default=0)
@@ -163,6 +161,12 @@ class Submission(Base):
 
     code = Column(Text, nullable=True)
     language = Column(Enum(CodeLanguage), default=CodeLanguage.PYTHON)
+
+    answer_type = Column(String(20), default="code")  # mcq | fill_in | code
+    selected_answer = Column(Text, nullable=True)      # chosen MCQ option or fill-in value
+    manual_steps = Column(Text, nullable=True)          # user's handwritten solution steps
+    ai_step_score = Column(Float, nullable=True)        # 0-100, AI grading of manual_steps
+    ai_step_feedback = Column(Text, nullable=True)       # AI feedback on manual_steps
 
     is_correct = Column(Boolean, nullable=False)
     score = Column(Float, default=0.0)  # 0-100

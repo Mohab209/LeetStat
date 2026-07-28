@@ -4,9 +4,11 @@ import { useQuery } from '@tanstack/react-query'
 import { Sparkles, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
+import { useT } from '../lib/i18n'
 
 export function HomePage() {
   const [activeTab, setActiveTab] = useState<'recommended' | 'all'>('recommended')
+  const { t } = useT()
 
   const { data: recommended } = useQuery({
     queryKey: ['recommended'],
@@ -35,17 +37,16 @@ export function HomePage() {
       >
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dna-cyan/10 border border-dna-cyan/20 text-dna-cyan text-sm mb-6">
           <Sparkles className="w-4 h-4" />
-          AI-Powered Statistics Practice
+          {t('home', 'badge')}
         </div>
         <h1 className="text-5xl md:text-6xl font-bold mb-4">
-          Master Statistics with{' '}
+          {t('home', 'titleStart')}{' '}
           <span className="bg-gradient-to-r from-dna-cyan via-dna-purple to-dna-amber bg-clip-text text-transparent">
-            Infinite Problems
+            {t('home', 'titleHighlight')}
           </span>
         </h1>
-        <p className="text-dna-slate text-lg max-w-2xl mx-auto">
-          Your StatDNA evolves with every problem. Our AI generates personalized challenges 
-          that adapt to your strengths and target your weaknesses.
+        <p className="text-secondary text-lg max-w-2xl mx-auto">
+          {t('home', 'subtitle')}
         </p>
       </motion.div>
 
@@ -56,11 +57,11 @@ export function HomePage() {
             onClick={() => setActiveTab(tab)}
             className={`px-6 py-3 rounded-xl text-sm font-medium transition-all ${
               activeTab === tab
-                ? 'bg-white/10 text-white shadow-lg shadow-dna-cyan/10'
-                : 'text-dna-slate hover:text-white hover:bg-white/5'
+                ? 'bg-surface-hover-strong text-primary shadow-lg shadow-dna-cyan/10'
+                : 'text-secondary hover:text-primary hover:bg-surface-hover'
             }`}
           >
-            {tab === 'recommended' ? 'For You' : 'Problem Bank'}
+            {tab === 'recommended' ? t('home', 'forYou') : t('home', 'problemBank')}
           </button>
         ))}
       </div>
@@ -77,6 +78,8 @@ export function HomePage() {
 }
 
 function ProblemCard({ problem, index }: { problem: any; index: number }) {
+  const { t, language } = useT()
+
   const difficultyColors: Record<string, string> = {
     easy: 'text-dna-emerald border-dna-emerald/20 bg-dna-emerald/5',
     medium: 'text-dna-amber border-dna-amber/20 bg-dna-amber/5',
@@ -95,6 +98,10 @@ function ProblemCard({ problem, index }: { problem: any; index: number }) {
     time_series: '⏱️'
   }
 
+  const title = language === 'en' && problem.title_en ? problem.title_en : problem.title
+  const topicLabel = (t as any)('topics', problem.topic) || problem.topic
+  const difficultyLabel = (t as any)('difficulty', problem.difficulty) || problem.difficulty
+
   return (
     <motion.div
       layout
@@ -106,16 +113,16 @@ function ProblemCard({ problem, index }: { problem: any; index: number }) {
     >
       <Link
         to={`/problem/${problem.id}`}
-        className="block p-6 rounded-2xl bg-dna-surface/50 backdrop-blur-sm border border-white/5 hover:border-dna-cyan/30 transition-all group"
+        className="block p-6 rounded-2xl bg-surface/50 backdrop-blur-sm border border-border-default hover:border-dna-cyan/30 transition-all group"
       >
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
             <span className="text-2xl">{topicIcons[problem.topic] || '📐'}</span>
             <div>
-              <h3 className="font-semibold text-white group-hover:text-dna-cyan transition-colors line-clamp-1">
-                {problem.title}
+              <h3 className="font-semibold text-primary group-hover:text-dna-cyan transition-colors line-clamp-1">
+                {title}
               </h3>
-              <p className="text-xs text-dna-slate">{problem.topic}</p>
+              <p className="text-xs text-secondary">{topicLabel}</p>
             </div>
           </div>
           {problem.is_ai_generated && (
@@ -125,10 +132,10 @@ function ProblemCard({ problem, index }: { problem: any; index: number }) {
 
         <div className="flex items-center gap-2 mb-4">
           <span className={`px-3 py-1 rounded-full text-xs font-medium border ${difficultyColors[problem.difficulty]}`}>
-            {problem.difficulty}
+            {difficultyLabel}
           </span>
-          <span className="text-xs text-dna-slate">
-            {problem.solve_count} solves
+          <span className="text-xs text-secondary">
+            {problem.solve_count} {t('home', 'solves')}
           </span>
         </div>
 
@@ -137,12 +144,12 @@ function ProblemCard({ problem, index }: { problem: any; index: number }) {
             {[...Array(Math.min(3, Math.floor(problem.solve_count / 10) + 1))].map((_, i) => (
               <div
                 key={i}
-                className="w-6 h-6 rounded-full bg-gradient-to-br from-dna-cyan to-dna-purple border-2 border-dna-base"
+                className="w-6 h-6 rounded-full bg-gradient-to-br from-dna-cyan to-dna-purple border-2 border-base"
               />
             ))}
           </div>
-          <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-dna-cyan/20 transition-colors">
-            <ChevronRight className="w-4 h-4 text-dna-slate group-hover:text-dna-cyan" />
+          <div className="w-8 h-8 rounded-lg bg-surface-hover flex items-center justify-center group-hover:bg-dna-cyan/20 transition-colors">
+            <ChevronRight className="w-4 h-4 text-secondary group-hover:text-dna-cyan" />
           </div>
         </div>
       </Link>

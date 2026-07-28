@@ -2,13 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Light theme */
+  --c-base: 248 250 252;
+  --c-surface: 255 255 255;
+  --c-elevated: 241 245 249;
+  --c-text: 15 23 42;
+  --c-text-secondary: 71 85 105;
+}
+
+.dark {
+  /* Dark theme (original design) */
+  --c-base: 10 15 30;
+  --c-surface: 17 24 39;
+  --c-elevated: 26 34 54;
+  --c-text: 255 255 255;
+  --c-text-secondary: 148 163 184;
+}
+
 @layer base {
   body {
-    @apply bg-dna-base text-white antialiased;
+    @apply bg-base text-primary antialiased transition-colors duration-300;
   }
 
   ::selection {
-    @apply bg-dna-cyan/30 text-white;
+    @apply bg-dna-cyan/30 text-primary;
   }
 
   ::-webkit-scrollbar {
@@ -16,21 +34,21 @@
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-dna-base;
+    @apply bg-base;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-white/10 rounded-full;
+    @apply bg-border-default rounded-full;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-white/20;
+    @apply bg-surface-hover-strong;
   }
 }
 
 @layer components {
   .glass-panel {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+    @apply bg-surface-hover backdrop-blur-xl border border-border-default rounded-2xl;
   }
 
   .dna-glow {
@@ -38,3 +56,4 @@
                 0 0 80px -20px rgba(139, 92, 246, 0.2);
   }
 }
+

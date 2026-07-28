@@ -46,7 +46,8 @@ export function HelixBackground() {
     }
 
     const draw = () => {
-      ctx.fillStyle = 'rgba(10, 15, 30, 0.08)'
+      const isDark = document.documentElement.classList.contains('dark')
+      ctx.fillStyle = isDark ? 'rgba(10, 15, 30, 0.08)' : 'rgba(248, 250, 252, 0.12)'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
       time += 0.015

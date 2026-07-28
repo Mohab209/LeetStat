@@ -3,8 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 import os
 
+from app.config import get_settings
 from app.models.database import init_db
 from app.routers import auth, problems, submissions, dna
+
+settings = get_settings()
 
 
 @asynccontextmanager
@@ -19,14 +22,23 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
     docs_url="/docs",
-    redoc_url="/redoc"
+    redoc_url="/redoc",
+    root_path=""  # Railway serves the app directly, no path prefix
 )
 
-# CORS - allow Railway frontend + local dev
-frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173")
+# CORS - allow the configured frontend (Vercel) + local dev.
+# allow_origins can't match wildcards like "https://*.vercel.app", so any
+# preview-deployment domain is matched with allow_origin_regex instead.
+_static_origins = {
+    "http://localhost:5173",
+    "http://localhost:3000",
+    settings.FRONTEND_URL,
+}
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[frontend_url, "http://localhost:5173", "https://leetstat.vercel.app"],
+    allow_origins=list(_static_origins),
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

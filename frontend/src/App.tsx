@@ -13,7 +13,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <div className="min-h-screen bg-dna-base text-white relative overflow-hidden">
+        <div className="min-h-screen bg-base text-primary relative overflow-hidden">
           <HelixBackground />
           <div className="relative z-10">
             <Navbar />

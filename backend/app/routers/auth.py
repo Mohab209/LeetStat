@@ -3,7 +3,7 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 from pydantic import BaseModel, EmailStr
 
-from app.models.database import get_db
+from app.models.database import get_db, User
 from app.services.auth import (
     authenticate_user, create_access_token, create_refresh_token,
     decode_token, create_user, get_user_by_email, get_user_by_username

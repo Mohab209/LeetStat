@@ -266,6 +266,7 @@ class AIGenerator:
 5. تلميح واحد خفيف (لا يعطي الإجابة مباشرة)
 6. خطوات الحل مفصلة بالترتيب
 7. كود Python للتحقق من الإجابة (يجب أن يطبع القيمة النهائية)
+8. المسألة يجب أن تكون ثنائية اللغة بالكامل: كل حقل نصي له نسخة عربية ونسخة إنجليزية (question/question_en، hint/hint_en، solution_steps/solution_steps_en)، بغض النظر عن اللغة الأساسية المطلوبة أعلاه
 
 ## صيغة الإخراج (JSON فقط، لا تضف أي نص خارج JSON):
 {{
@@ -278,10 +279,13 @@ class AIGenerator:
         "rows": [[1, 2], [3, 4]]
     }},
     "question": "السؤال المحدد والواضح",
+    "question_en": "The same question in English",
     "options": ["أ) ...", "ب) ...", "ج) ...", "د) ..."],
     "correct_answer": "ب) ...",
     "hint": "تلميح خفيف يوجه للحل",
+    "hint_en": "The same hint in English",
     "solution_steps": ["الخطوة 1: ...", "الخطوة 2: ..."],
+    "solution_steps_en": ["Step 1: ...", "Step 2: ..."],
     "expected_value": "42.5",
     "validation_code": "import numpy as np\n# كود التحقق\nprint(result)",
     "topic": "{topic}",
@@ -324,10 +328,13 @@ class AIGenerator:
         # تعيين defaults
         data.setdefault("title_en", data["title"])
         data.setdefault("description_en", data["description"])
+        data.setdefault("question_en", data["question"])
         data.setdefault("options", None)
         data.setdefault("correct_answer", None)
         data.setdefault("hint", "فكر في الصيغة الأساسية للموضوع")
+        data.setdefault("hint_en", data.get("hint"))
         data.setdefault("solution_steps", [])
+        data.setdefault("solution_steps_en", data.get("solution_steps", []))
         data.setdefault("dataset", None)
         data.setdefault("tags", [topic, difficulty])
         data.setdefault("subtopic", None)

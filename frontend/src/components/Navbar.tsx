@@ -1,24 +1,30 @@
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Dna, Trophy, LogOut } from 'lucide-react'
+import { Dna, Trophy, LogOut, Sun, Moon, Languages } from 'lucide-react'
 import { useAuthStore } from '../store/auth'
+import { useThemeStore } from '../store/theme'
+import { useLanguageStore } from '../store/language'
+import { useT } from '../lib/i18n'
 
 export function Navbar() {
   const location = useLocation()
   const { user, logout } = useAuthStore()
+  const { theme, toggleTheme } = useThemeStore()
+  const { language, toggleLanguage } = useLanguageStore()
+  const { t } = useT()
 
   const navItems = [
-    { path: '/', label: 'Practice', icon: Dna },
-    { path: '/dna', label: 'StatDNA', icon: Trophy },
+    { path: '/', label: t('nav', 'practice'), icon: Dna },
+    { path: '/dna', label: t('nav', 'statdna'), icon: Trophy },
   ]
 
   return (
-    <nav className="sticky top-0 z-50 backdrop-blur-xl bg-dna-base/80 border-b border-white/5">
+    <nav className="sticky top-0 z-50 backdrop-blur-xl bg-base/80 border-b border-border-default">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group">
           <div className="relative">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-dna-cyan to-dna-purple flex items-center justify-center">
-              <Dna className="w-5 h-5 text-white" />
+              <Dna className="w-5 h-5 text-primary" />
             </div>
             <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-dna-cyan to-dna-purple blur-lg opacity-50 group-hover:opacity-75 transition-opacity" />
           </div>
@@ -41,11 +47,11 @@ export function Navbar() {
                 {isActive && (
                   <motion.div
                     layoutId="nav-pill"
-                    className="absolute inset-0 bg-white/10 rounded-lg"
+                    className="absolute inset-0 bg-surface-hover-strong rounded-lg"
                     transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
                   />
                 )}
-                <span className={`relative flex items-center gap-2 ${isActive ? 'text-white' : 'text-dna-slate hover:text-white'}`}>
+                <span className={`relative flex items-center gap-2 ${isActive ? 'text-primary' : 'text-secondary hover:text-primary'}`}>
                   <Icon className="w-4 h-4" />
                   {item.label}
                 </span>
@@ -55,12 +61,27 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
+          <button
+            onClick={toggleLanguage}
+            className="p-2 rounded-lg hover:bg-surface-hover text-secondary hover:text-primary transition-colors flex items-center gap-1 text-xs font-medium"
+            aria-label="Toggle language"
+          >
+            <Languages className="w-4 h-4" />
+            {language === 'ar' ? 'EN' : 'AR'}
+          </button>
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-lg hover:bg-surface-hover text-secondary hover:text-primary transition-colors"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
           {user ? (
             <>
-              <span className="text-sm text-dna-slate">{user.username}</span>
+              <span className="text-sm text-secondary">{user.username}</span>
               <button
                 onClick={logout}
-                className="p-2 rounded-lg hover:bg-white/5 text-dna-slate hover:text-white transition-colors"
+                className="p-2 rounded-lg hover:bg-surface-hover text-secondary hover:text-primary transition-colors"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -68,9 +89,9 @@ export function Navbar() {
           ) : (
             <Link
               to="/auth"
-              className="px-4 py-2 rounded-lg bg-gradient-to-r from-dna-cyan to-dna-purple text-white text-sm font-medium hover:opacity-90 transition-opacity"
+              className="px-4 py-2 rounded-lg bg-gradient-to-r from-dna-cyan to-dna-purple text-primary text-sm font-medium hover:opacity-90 transition-opacity"
             >
-              Sign In
+              {t('nav', 'signIn')}
             </Link>
           )}
         </div>

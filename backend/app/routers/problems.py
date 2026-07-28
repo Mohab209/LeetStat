@@ -38,8 +38,10 @@ class ProblemDetailResponse(BaseModel):
     tags: List[str]
     dataset: Optional[dict]
     question: str
+    question_en: Optional[str]
     options: Optional[List[str]]
     hint: Optional[str]
+    hint_en: Optional[str]
     is_ai_generated: bool
 
 
@@ -149,8 +151,10 @@ async def get_problem(
         tags=problem.tags or [],
         dataset=problem.dataset,
         question=problem.question,
+        question_en=problem.question_en,
         options=problem.options,
         hint=problem.hint,
+        hint_en=problem.hint_en,
         is_ai_generated=problem.is_ai_generated
     )
 
@@ -206,10 +210,13 @@ async def generate_problem(
             ai_model_used=generated.get("ai_model_used"),
             dataset=generated.get("dataset"),
             question=generated["question"],
+            question_en=generated.get("question_en"),
             options=generated.get("options"),
             correct_answer=generated.get("correct_answer"),
             hint=generated.get("hint"),
+            hint_en=generated.get("hint_en"),
             solution_steps=generated.get("solution_steps", []),
+            solution_steps_en=generated.get("solution_steps_en", []),
             expected_value=generated.get("expected_value"),
             validation_code=generated.get("validation_code", "")
         )

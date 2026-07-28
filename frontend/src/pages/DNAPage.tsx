@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
-import { Zap, Target, TrendingUp, Clock, Award, Flame } from 'lucide-react'
+import { Zap, Target, TrendingUp, Award, Flame } from 'lucide-react'
 import { api } from '../lib/api'
+import { useT } from '../lib/i18n'
 
 export function DNAPage() {
+  const { t } = useT()
   const { data: dna, isLoading } = useQuery({
     queryKey: ['dna'],
     queryFn: async () => {
@@ -28,15 +29,15 @@ export function DNAPage() {
   }
 
   const topicNames: Record<string, string> = {
-    descriptive_stats: 'Descriptive Stats',
-    probability: 'Probability',
-    distributions: 'Distributions',
-    hypothesis_testing: 'Hypothesis Testing',
-    regression: 'Regression',
-    anova: 'ANOVA',
-    experimental_design: 'Experimental Design',
-    bayesian: 'Bayesian',
-    time_series: 'Time Series'
+    descriptive_stats: t('topics', 'descriptive_stats'),
+    probability: t('topics', 'probability'),
+    distributions: t('topics', 'distributions'),
+    hypothesis_testing: t('topics', 'hypothesis_testing'),
+    regression: t('topics', 'regression'),
+    anova: t('topics', 'anova'),
+    experimental_design: t('topics', 'experimental_design'),
+    bayesian: t('topics', 'bayesian'),
+    time_series: t('topics', 'time_series')
   }
 
   return (
@@ -47,27 +48,27 @@ export function DNAPage() {
         className="mb-8"
       >
         <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-dna-cyan to-dna-purple bg-clip-text text-transparent">
-          Your StatDNA
+          {t('dna', 'title')}
         </h1>
-        <p className="text-dna-slate">Your unique statistical fingerprint — evolving with every problem you solve.</p>
+        <p className="text-secondary">{t('dna', 'subtitle')}</p>
       </motion.div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <StatCard icon={Zap} label="Overall" value={`${dna?.overall_proficiency}%`} color="text-dna-cyan" bg="bg-dna-cyan/10" />
-        <StatCard icon={Target} label="Accuracy" value={`${dna?.accuracy}%`} color="text-dna-purple" bg="bg-dna-purple/10" />
-        <StatCard icon={Flame} label="Streak" value={`${dna?.current_streak} days`} color="text-dna-amber" bg="bg-dna-amber/10" />
-        <StatCard icon={Award} label="Rank" value={dna?.rank} color="text-dna-emerald" bg="bg-dna-emerald/10" />
+        <StatCard icon={Zap} label={t('dna', 'overall')} value={`${dna?.overall_proficiency}%`} color="text-dna-cyan" bg="bg-dna-cyan/10" />
+        <StatCard icon={Target} label={t('dna', 'accuracy')} value={`${dna?.accuracy}%`} color="text-dna-purple" bg="bg-dna-purple/10" />
+        <StatCard icon={Flame} label={t('dna', 'streak')} value={`${dna?.current_streak} ${t('dna', 'days')}`} color="text-dna-amber" bg="bg-dna-amber/10" />
+        <StatCard icon={Award} label={t('dna', 'rank')} value={dna?.rank} color="text-dna-emerald" bg="bg-dna-emerald/10" />
       </div>
 
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.2 }}
-        className="bg-dna-surface/50 backdrop-blur-sm rounded-2xl border border-white/5 p-8 mb-8"
+        className="bg-surface/50 backdrop-blur-sm rounded-2xl border border-border-default p-8 mb-8"
       >
         <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-dna-cyan" />
-          Topic Proficiency Helix
+          {t('dna', 'helixTitle')}
         </h2>
 
         <div className="relative h-80 flex items-center justify-center">
@@ -142,9 +143,9 @@ export function DNAPage() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.4 }}
-          className="bg-dna-surface/50 backdrop-blur-sm rounded-2xl border border-white/5 p-6"
+          className="bg-surface/50 backdrop-blur-sm rounded-2xl border border-border-default p-6"
         >
-          <h3 className="text-lg font-semibold mb-4">AI Recommendations</h3>
+          <h3 className="text-lg font-semibold mb-4">{t('dna', 'recommendations')}</h3>
           <div className="space-y-3">
             {dna?.recommendations?.map((rec: any, i: number) => (
               <div
@@ -155,7 +156,7 @@ export function DNAPage() {
                   'border-dna-cyan/30 bg-dna-cyan/5'
                 }`}
               >
-                <p className="text-sm text-white/90">{rec.message}</p>
+                <p className="text-sm text-primary/90">{rec.message}</p>
                 {rec.action && (
                   <button className="mt-2 text-xs font-medium text-dna-cyan hover:text-dna-purple transition-colors">
                     {rec.action} →
@@ -170,17 +171,17 @@ export function DNAPage() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.5 }}
-          className="bg-dna-surface/50 backdrop-blur-sm rounded-2xl border border-white/5 p-6"
+          className="bg-surface/50 backdrop-blur-sm rounded-2xl border border-border-default p-6"
         >
-          <h3 className="text-lg font-semibold mb-4">Next Milestones</h3>
+          <h3 className="text-lg font-semibold mb-4">{t('dna', 'nextMilestones')}</h3>
           <div className="space-y-4">
             {dna?.next_milestones?.map((m: any, i: number) => (
               <div key={i}>
                 <div className="flex justify-between text-sm mb-1">
-                  <span className="text-white/70">{m.label}</span>
+                  <span className="text-primary/70">{m.label}</span>
                   <span className="text-dna-cyan">{m.current}/{m.target}</span>
                 </div>
-                <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                <div className="h-2 bg-surface-hover rounded-full overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${m.progress}%` }}
@@ -201,13 +202,13 @@ function StatCard({ icon: Icon, label, value, color, bg }: any) {
   return (
     <motion.div
       whileHover={{ scale: 1.02 }}
-      className="bg-dna-surface/50 backdrop-blur-sm rounded-2xl border border-white/5 p-4"
+      className="bg-surface/50 backdrop-blur-sm rounded-2xl border border-border-default p-4"
     >
       <div className={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center mb-3`}>
         <Icon className={`w-5 h-5 ${color}`} />
       </div>
-      <p className="text-2xl font-bold text-white mb-1">{value}</p>
-      <p className="text-sm text-dna-slate">{label}</p>
+      <p className="text-2xl font-bold text-primary mb-1">{value}</p>
+      <p className="text-sm text-secondary">{label}</p>
     </motion.div>
   )
 }
@@ -215,11 +216,11 @@ function StatCard({ icon: Icon, label, value, color, bg }: any) {
 function DNASkeleton() {
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 animate-pulse">
-      <div className="h-10 w-48 bg-white/5 rounded-lg mb-4" />
-      <div className="h-4 w-96 bg-white/5 rounded mb-8" />
+      <div className="h-10 w-48 bg-surface-hover rounded-lg mb-4" />
+      <div className="h-4 w-96 bg-surface-hover rounded mb-8" />
       <div className="grid grid-cols-4 gap-4 mb-8">
         {[...Array(4)].map((_, i) => (
-          <div key={i} className="h-32 bg-white/5 rounded-2xl" />
+          <div key={i} className="h-32 bg-surface-hover rounded-2xl" />
         ))}
       </div>
     </div>
