@@ -146,7 +146,7 @@ async def create_submission(
         score=submission.score,
         execution_time_ms=submission.execution_time_ms,
         output=output,
-        error=error,
+        error_message=error,
         ai_step_score=ai_step_score,
         ai_step_feedback=ai_step_feedback
     )
