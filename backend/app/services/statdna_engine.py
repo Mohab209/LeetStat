@@ -1,6 +1,6 @@
 import math
 from typing import Dict, List, Optional, Tuple
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from collections import defaultdict
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -107,7 +107,7 @@ class StatDNAEngine:
                 td["streak"] = 0
 
             # Recent performance (last 30 days)
-            if sub.submitted_at and (datetime.utcnow() - sub.submitted_at).days <= 30:
+            if sub.submitted_at and (datetime.now(timezone.utc) - sub.submitted_at).days <= 30:
                 td["recent_total"] += 1
                 if sub.is_correct:
                     td["recent_correct"] += 1
@@ -153,8 +153,8 @@ class StatDNAEngine:
         else:
             dna.phase = "advanced"
 
-        dna.last_calculated_at = datetime.utcnow()
-        dna.last_activity_at = datetime.utcnow()
+        dna.last_calculated_at = datetime.now(timezone.utc)
+        dna.last_activity_at = datetime.now(timezone.utc)
 
         await db.commit()
 
@@ -214,7 +214,7 @@ class StatDNAEngine:
             return 0
 
         streak = 0
-        today = datetime.utcnow().date()
+        today = datetime.now(timezone.utc).date()
         check_date = today
 
         for sub_date in dates:
@@ -244,7 +244,7 @@ class StatDNAEngine:
             progress.problems_solved = td["correct"]
             progress.problems_attempted = td["total"]
             progress.avg_score = round(sum(a["score"] for a in td["attempts"]) / len(td["attempts"]), 1) if td["attempts"] else 0
-            progress.last_practiced = datetime.utcnow()
+            progress.last_practiced = datetime.now(timezone.utc)
 
             # Spaced repetition: next review
             accuracy = td["correct"] / td["total"] if td["total"] > 0 else 0
@@ -257,7 +257,7 @@ class StatDNAEngine:
             else:
                 days_until_review = 1
 
-            progress.next_review = datetime.utcnow() + timedelta(days=days_until_review)
+            progress.next_review = datetime.now(timezone.utc) + timedelta(days=days_until_review)
 
             # Level up logic
             level_thresholds = [5, 15, 30, 50, 75, 100, 130, 165, 200]  # Problems solved per level
