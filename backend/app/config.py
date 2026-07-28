@@ -9,8 +9,9 @@ class Settings(BaseSettings):
     APP_VERSION: str = "1.0.0"
     DEBUG: bool = False
     SECRET_KEY: str
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
-    REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 525600  # 1 year — effectively "forever"; the
+    # real sign-out mechanism is the frontend clearing sessionStorage on tab close.
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 365
 
     # Database
     DATABASE_URL: str

@@ -18,3 +18,19 @@ api.interceptors.request.use((config) => {
   }
   return config
 })
+
+// If the token is missing/expired/invalid, the backend returns 401.
+// Auto sign-out and send the user back to /auth instead of leaving the
+// UI in a broken "looks logged in but nothing loads" state.
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      useAuthStore.getState().logout()
+      if (window.location.pathname !== '/auth') {
+        window.location.href = '/auth'
+      }
+    }
+    return Promise.reject(error)
+  }
+)
