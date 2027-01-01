@@ -1,5 +1,7 @@
 # LeetStat
 
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square) ![React](https://img.shields.io/badge/React-20232A?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-555555?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-555555?style=flat-square)
+
 A bilingual (Arabic and English) practice platform for statistics problems, with AI-generated questions, code execution in Python or R, and a per-user skill profile called StatDNA.
 
 **Live:** https://leetstat-tau.vercel.app
@@ -48,3 +50,8 @@ npm run dev
 
 The frontend runs on http://localhost:5173 and proxies `/api` to the backend; the API docs are at http://localhost:8000/docs. Code questions in R need `Rscript` installed. The code runner relies on Unix resource limits.
 
+---
+
+**Mohab Ahmed** · Junior Data Analyst | Data Analysis Instructor | PL-300
+
+[LinkedIn](https://www.linkedin.com/in/mohabhigazy) · [More projects](https://github.com/Mohab209)
