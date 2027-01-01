@@ -48,4 +48,3 @@ npm run dev
 
 The frontend runs on http://localhost:5173 and proxies `/api` to the backend; the API docs are at http://localhost:8000/docs. Code questions in R need `Rscript` installed. The code runner relies on Unix resource limits.
 
-> The code runner is not a security sandbox yet. Do not expose it to untrusted users with real secrets in the environment.
